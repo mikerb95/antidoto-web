@@ -22,7 +22,7 @@ export const ENTREGAS: Entrega[] = [
         tipo: 'mejora',
         area: 'Sitio',
         titulo: 'Firma del pie rehecha',
-        detalle: '"Diseño y desarrollo: codebymike.net" armada con el constructor de firmas: sello circular con flecha que da un tercio de vuelta al pasar, el nombre en Cal Sans que toma el cian, flecha diagonal y una rúbrica que se dibuja una sola vez al llegar. Textos en los tres idiomas.',
+        detalle: '"Diseño y desarrollo: codebymike.net" armada con el constructor de firmas y reducida a una firma compacta de unos 44 px de alto: sello pequeño con aro punteado que da un tercio de vuelta al pasar, el nombre en Cal Sans a 19 px que toma el cian, flecha diagonal y una rúbrica que se dibuja una sola vez al llegar.',
         donde: ['src/components/Footer.astro', 'src/i18n/ui.ts'],
       },
       {
