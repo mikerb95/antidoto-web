@@ -130,3 +130,34 @@ export interface Investigacion {
   decisiones: { decision: string; porque: string; donde: string }[];
   limites: string[];
 }
+
+export type TipoCambio = 'nuevo' | 'mejora' | 'arreglo' | 'seguridad' | 'infra';
+
+export const TIPOS_CAMBIO: Record<TipoCambio, string> = {
+  nuevo: 'Nuevo',
+  mejora: 'Mejora',
+  arreglo: 'Arreglo',
+  seguridad: 'Seguridad',
+  infra: 'Infraestructura',
+};
+
+export type AreaCambio = 'Sitio' | 'Panel' | 'Portal' | 'API' | 'Despliegue' | 'Documentación';
+
+export interface Cambio {
+  tipo: TipoCambio;
+  area: AreaCambio;
+  titulo: string;
+  detalle: string;
+  /** Rutas del repo donde quedó. El test comprueba que existan. */
+  donde: string[];
+}
+
+export interface Entrega {
+  /** Fecha AAAA-MM-DD; también es el ancla de la entrega en la página. */
+  fecha: string;
+  titulo: string;
+  resumen: string;
+  /** Tarjetas del kanban relacionadas. */
+  tarjetas?: string[];
+  cambios: Cambio[];
+}

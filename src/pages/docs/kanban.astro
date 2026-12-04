@@ -42,7 +42,7 @@ const rango = (a: string, b: string) => (a === b ? fecha(a) : `${fecha(a)} a ${f
           </header>
           <ul>
             {items.map((t) => (
-              <li class="tarjeta">
+              <li class="tarjeta" id={t.id}>
                 <div class="tarjeta-cab"><code>{t.id}</code><span class="chip neutro">{t.iteracion}</span></div>
                 <strong>{t.titulo}</strong>
                 <p>{t.detalle}</p>
@@ -72,7 +72,8 @@ const rango = (a: string, b: string) => (a === b ? fecha(a) : `${fecha(a)} a ${f
   .col header p { margin: 2px 0 0; font-size: 13px; color: var(--color-slate); }
   .cuenta { font: 600 12px/1 var(--font-sans); background: var(--color-paper); border-radius: 999px; padding: 5px 9px; }
   .col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-  .tarjeta { background: var(--color-paper); border-radius: 12px; padding: 14px; box-shadow: 0 1px 2px rgb(15 24 29 / 0.06); }
+  .tarjeta { background: var(--color-paper); border-radius: 12px; padding: 14px; box-shadow: 0 1px 2px rgb(15 24 29 / 0.06); scroll-margin-top: 16px; }
+  .tarjeta:target { box-shadow: 0 0 0 3px var(--color-antidote); }
   .tarjeta-cab { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
   .tarjeta strong { display: block; font-size: 15px; line-height: 1.3; margin-bottom: 6px; }
   .tarjeta p { font-size: 13.5px; line-height: 1.45; color: var(--color-slate); margin-bottom: 6px; }

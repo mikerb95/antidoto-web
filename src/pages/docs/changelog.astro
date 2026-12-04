@@ -1,0 +1,88 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import { ENTREGAS } from '../../data/docs/changelog';
+import { TIPOS_CAMBIO, type TipoCambio } from '../../data/docs/tipos';
+
+const fecha = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' });
+const total = ENTREGAS.reduce((n, e) => n + e.cambios.length, 0);
+const porTipo = (Object.keys(TIPOS_CAMBIO) as TipoCambio[])
+  .map((t) => [t, ENTREGAS.flatMap((e) => e.cambios).filter((c) => c.tipo === t).length] as const)
+  .filter(([, n]) => n > 0);
+const desde = ENTREGAS.at(-1)?.fecha ?? '';
+---
+<Docs titulo="Changelog" descripcion="Registro de cambios del sitio, el panel y la API de Antídoto, por fecha." ruta="/docs/changelog/">
+  <h1>Changelog</h1>
+  <p class="lead">Lo último que se ha hecho en el proyecto, de lo más reciente a lo más antiguo: qué cambió, para quién y dónde quedó en el código. Lo que falta por hacer está en el <a href="/docs/kanban/">kanban</a>.</p>
+
+  <div class="resumen-cl">
+    <p><b>{total}</b> cambios en <b>{ENTREGAS.length}</b> entregas desde el {fecha(desde)}.</p>
+    <ul class="leyenda">
+      {porTipo.map(([t, n]) => <li><span class:list={['chip', 'tipo', t]}>{TIPOS_CAMBIO[t]}</span> {n}</li>)}
+    </ul>
+  </div>
+
+  <nav class="saltos" aria-label="Entregas">
+    <ul>
+      {ENTREGAS.map((e) => <li><a href={`#${e.fecha}`}><time datetime={e.fecha}>{fecha(e.fecha)}</time> <span>{e.titulo}</span></a></li>)}
+    </ul>
+  </nav>
+
+  {ENTREGAS.map((e) => (
+    <section class="entrega" id={e.fecha} aria-labelledby={`t-${e.fecha}`}>
+      <p class="cuando"><time datetime={e.fecha}>{fecha(e.fecha)}</time></p>
+      <h2 id={`t-${e.fecha}`}>{e.titulo}</h2>
+      <p class="res">{e.resumen}</p>
+      {e.tarjetas && (
+        <p class="tarjetas">Kanban: {e.tarjetas.map((t, i) => <>{i > 0 && ', '}<a href={`/docs/kanban/#${t}`}><code>{t}</code></a></>)}</p>
+      )}
+      <ul class="cambios">
+        {e.cambios.map((c) => (
+          <li class="cambio">
+            <div class="cab-cambio">
+              <span class:list={['chip', 'tipo', c.tipo]}>{TIPOS_CAMBIO[c.tipo]}</span>
+              <span class="area">{c.area}</span>
+            </div>
+            <h3>{c.titulo}</h3>
+            <p>{c.detalle}</p>
+            <p class="donde">{c.donde.map((d) => <code>{d}</code>)}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Docs>
+
+<style>
+  .resumen-cl { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin: 8px 0 28px; padding: 18px 22px; background: var(--color-mist); border-radius: 16px; }
+  .resumen-cl p { margin: 0; }
+  .leyenda { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 0; padding: 0; font-size: 14px; }
+  .leyenda li { display: flex; align-items: center; gap: 6px; }
+  .leyenda .chip { background: var(--color-paper); }
+
+  .tipo.nuevo::before { background: var(--color-antidote); }
+  .tipo.mejora::before { background: var(--color-deep); }
+  .tipo.arreglo::before { background: #e0a21a; }
+  .tipo.seguridad::before { background: var(--color-ink); }
+  .tipo.infra::before { background: var(--color-slate); }
+
+  .saltos ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .saltos a { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 8px 0; text-decoration: none; color: var(--color-ink); }
+  .saltos a:hover span, .saltos a:focus-visible span { text-decoration: underline; }
+  .saltos time { min-width: 13ch; color: var(--color-slate); font-size: 14px; font-variant-numeric: tabular-nums; }
+
+  .entrega { margin-top: 56px; scroll-margin-top: 16px; }
+  .cuando { margin: 0 0 4px; color: var(--color-slate); font-size: 14px; }
+  .entrega h2 { margin: 0 0 8px; font-size: 26px; }
+  .res { max-width: 74ch; margin: 0 0 8px; }
+  .tarjetas { font-size: 14px; color: var(--color-slate); margin: 0 0 16px; }
+
+  .cambios { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .cambio { padding: 18px 20px; background: var(--color-mist); border-radius: 16px; }
+  .cab-cambio { display: flex; align-items: center; gap: 10px; }
+  .cab-cambio .chip { background: var(--color-paper); }
+  .area { font-size: 13px; color: var(--color-slate); }
+  .cambio h3 { margin: 10px 0 6px; font-size: 18px; }
+  .cambio p { margin: 0; max-width: 78ch; font-size: 15px; }
+  .donde { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px !important; }
+  .donde code { font-size: 12.5px; background: var(--color-paper); padding: 3px 7px; border-radius: 6px; overflow-wrap: anywhere; }
+</style>

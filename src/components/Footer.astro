@@ -99,11 +99,9 @@ const api = (import.meta.env.PUBLIC_API_URL ?? '').replace(/\/$/, '');
     <div class="firma">
       <a class="firma-enlace" href="https://codebymike.net" target="_blank" rel="noopener" data-firma>
         <svg class="sello" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-          <defs><path id="firma-arco" d="M100 100m-80 0a80 80 0 1 1 160 0a80 80 0 1 1-160 0" /></defs>
-          <circle class="sello-aro" cx="100" cy="100" r="97" />
-          <g class="sello-giro"><text><textPath href="#firma-arco" textLength="500" lengthAdjust="spacing">{s.firma.sello}</textPath></text></g>
-          <circle class="sello-centro" cx="100" cy="100" r="46" />
-          <path class="sello-flecha" d="M86 114 114 86M92 86h22v22" />
+          <g class="sello-giro"><circle class="sello-aro" cx="100" cy="100" r="92" /></g>
+          <circle class="sello-centro" cx="100" cy="100" r="62" />
+          <path class="sello-flecha" d="M80 120 120 80M88 80h32v32" />
         </svg>
         <span class="firma-texto">
           <span class="firma-rol">{s.firma.rol}</span>
@@ -160,32 +158,30 @@ const api = (import.meta.env.PUBLIC_API_URL ?? '').replace(/\/$/, '');
   .politica { color: var(--color-fg-soft); display: inline-flex; align-items: center; min-height: 44px; }
   .politica:hover { color: var(--color-antidote); }
   .legal { display: flex; flex-wrap: wrap; align-items: center; column-gap: 20px; }
-  /* Firma del estudio, armada con el constructor de firmas (04/12/2026): sello con flecha que da un tercio de vuelta al
+  /* Firma del estudio, armada con el constructor de firmas (04/12/2026), reducida a firma compacta: sello con aro punteado que da un tercio de vuelta al
      pasar, el nombre en Cal Sans que toma el cian, flecha que sale en diagonal y rúbrica que se dibuja al llegar. */
-  .firma { padding-top: 28px; border-top: 1px dashed rgb(255 255 255 / 0.16); }
-  .firma-enlace { display: inline-flex; flex-wrap: wrap; align-items: center; gap: clamp(14px, 2.4vw, 28px); max-width: 100%; min-height: 44px; color: var(--color-fg-soft); text-decoration: none; }
+  .firma { padding-top: 20px; border-top: 1px dashed rgb(255 255 255 / 0.16); }
+  .firma-enlace { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; max-width: 100%; min-height: 44px; color: var(--color-fg-soft); text-decoration: none; }
   .firma-enlace:focus-visible { outline: 2px solid var(--color-antidote); outline-offset: 6px; border-radius: 8px; }
-  .sello { width: 100px; height: auto; flex: none; overflow: visible; }
-  .sello text { font: 600 14.3px var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; fill: currentColor; }
-  .sello-aro { fill: none; stroke: currentColor; stroke-opacity: 0.25; }
+  .sello { width: 34px; height: auto; flex: none; overflow: visible; }
+  .sello-aro { fill: none; stroke: currentColor; stroke-opacity: 0.5; stroke-width: 8; stroke-dasharray: 2 22; stroke-linecap: round; }
   .sello-giro { transform-box: view-box; transform-origin: 100px 100px; transition: transform 0.9s var(--ease-out); }
   .sello-centro { fill: currentColor; transform-box: fill-box; transform-origin: center; transition: fill 0.4s ease, transform 0.5s var(--ease-out); }
-  .sello-flecha { fill: none; stroke: var(--color-ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; transition: transform 0.5s var(--ease-out); }
-  .firma-texto { display: inline-grid; justify-items: start; gap: 4px; min-width: 0; max-width: 100%; }
-  .firma-rol { font-size: 13.5px; color: var(--color-fg-muted); }
-  .firma-nombre { display: inline-flex; align-items: center; gap: 0.16em; max-width: 100%; font: 400 clamp(34px, 6.33vw, 76px)/1.05 var(--font-display); letter-spacing: -0.01em; }
+  .sello-flecha { fill: none; stroke: var(--color-ink); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; transition: transform 0.5s var(--ease-out); }
+  .firma-texto { display: inline-grid; justify-items: start; gap: 1px; min-width: 0; max-width: 100%; }
+  .firma-rol { font-size: 11.5px; line-height: 1.2; color: var(--color-fg-muted); }
+  .firma-nombre { display: inline-flex; align-items: center; gap: 0.16em; max-width: 100%; font: 400 19px/1.1 var(--font-display); letter-spacing: -0.01em; }
   .firma-base { white-space: nowrap; transition: color 0.4s ease; }
-  .firma-flecha { width: max(0.42em, 12px); height: max(0.42em, 12px); flex: none; fill: none; stroke: var(--color-antidote); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.5s var(--ease-out); }
-  .firma-rubrica { display: block; justify-self: stretch; width: 100%; height: 14px; margin-top: -0.1em; overflow: visible; }
-  .firma-rubrica path { fill: none; stroke: var(--color-antidote); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .firma-flecha { width: 0.6em; height: 0.6em; flex: none; fill: none; stroke: var(--color-antidote); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.5s var(--ease-out); }
+  .firma-rubrica { display: block; justify-self: stretch; width: 100%; height: 6px; margin-top: 1px; overflow: visible; }
+  .firma-rubrica path { fill: none; stroke: var(--color-antidote); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
   .firma-enlace.is-escribiendo .firma-rubrica path { animation: firma-rubrica 0.9s 0.2s var(--ease-out) both; }
   @keyframes firma-rubrica { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
   .firma-enlace:is(:hover, :focus-visible) .sello-giro { transform: rotate(120deg); }
   .firma-enlace:is(:hover, :focus-visible) .sello-centro { fill: var(--color-antidote); transform: scale(1.08); }
-  .firma-enlace:is(:hover, :focus-visible) .sello-flecha { transform: translate(3px, -3px); }
+  .firma-enlace:is(:hover, :focus-visible) .sello-flecha { transform: translate(6px, -6px); }
   .firma-enlace:is(:hover, :focus-visible) .firma-base { color: var(--color-antidote); }
   .firma-enlace:is(:hover, :focus-visible) .firma-flecha { transform: translate(0.1em, -0.1em); }
-  @media (max-width: 520px) { .sello { width: 76px; } }
   @media (prefers-reduced-motion: reduce) {
     .sello-giro, .sello-centro, .sello-flecha, .firma-base, .firma-flecha { transition: none; }
     .firma-enlace.is-escribiendo .firma-rubrica path { animation: none; }

@@ -385,7 +385,6 @@ export const ui = {
     // Firma del estudio al final del pie (armada con el constructor de firmas).
     firma: {
       rol: 'Diseño y desarrollo',
-      sello: 'Diseño y desarrollo ✶ codebymike.net ✶ ',
       otraPestana: '(se abre en otra pestaña)',
     },
     inicio: {
@@ -900,7 +899,6 @@ export const ui = {
     footerCredito: 'Design and development:',
     firma: {
       rol: 'Design and development',
-      sello: 'Design and development ✶ codebymike.net ✶ ',
       otraPestana: '(opens in a new tab)',
     },
     inicio: {
@@ -1419,7 +1417,6 @@ export const ui = {
     footerCredito: 'Design e desenvolvimento:',
     firma: {
       rol: 'Design e desenvolvimento',
-      sello: 'Design e desenvolvimento ✶ codebymike.net ✶ ',
       otraPestana: '(abre em outra aba)',
     },
     inicio: {

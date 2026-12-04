@@ -7,6 +7,7 @@ import { HISTORIAS } from '../src/data/docs/historias';
 import { ITERACIONES, TARJETAS } from '../src/data/docs/iteraciones';
 import { INVESTIGACIONES } from '../src/data/docs/fuentes';
 import { PAGINAS_DOCS } from '../src/data/docs/indice';
+import { ENTREGAS } from '../src/data/docs/changelog';
 
 const raiz = fileURLToPath(new URL('..', import.meta.url));
 const requisitos = [...REQUISITOS_FUNCIONALES, ...REQUISITOS_NO_FUNCIONALES];
@@ -84,9 +85,29 @@ describe('documentación: iteraciones', () => {
   });
 });
 
+describe('documentación: changelog', () => {
+  const tIds = new Set(ids(TARJETAS));
+  it('las entregas van de la más reciente a la más antigua, sin fechas repetidas', () => {
+    const fechas = ENTREGAS.map((e) => e.fecha);
+    for (const f of fechas) expect(f).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect([...fechas].sort().reverse()).toEqual(fechas);
+    expect(repetidos(fechas)).toEqual([]);
+  });
+  it('cada entrega tiene cambios y apunta a tarjetas que existen', () => {
+    for (const e of ENTREGAS) {
+      expect(e.cambios.length, e.fecha).toBeGreaterThan(0);
+      for (const t of e.tarjetas ?? []) expect(tIds.has(t), `${e.fecha} -> ${t}`).toBe(true);
+    }
+  });
+  it('toda ruta de un cambio existe en el repositorio', () => {
+    const faltan = ENTREGAS.flatMap((e) => e.cambios.flatMap((c) => c.donde.filter((d) => !existsSync(raiz + d)).map((d) => `${e.fecha} ${c.titulo}: ${d}`)));
+    expect(faltan).toEqual([]);
+  });
+});
+
 describe('documentación: escritura', () => {
   it('no usa guiones largos ni semilargos', () => {
-    const todo = JSON.stringify([requisitos, CASOS_DE_USO, HISTORIAS, ITERACIONES, TARJETAS, INVESTIGACIONES, PAGINAS_DOCS]);
+    const todo = JSON.stringify([requisitos, CASOS_DE_USO, HISTORIAS, ITERACIONES, TARJETAS, INVESTIGACIONES, PAGINAS_DOCS, ENTREGAS]);
     expect(/[—–]/.test(todo)).toBe(false);
   });
 });
